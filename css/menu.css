@@ -1,3 +1,6 @@
+/* #modal-btn-c-t-d {
+  display: none;
+} */
 /*Header start*/
 .nav-item-menu-page {
     text-decoration: none;
@@ -102,7 +105,7 @@
 }
 
 .radio-btn-checked,
-.radio-btn-size-checked{
+.btn-checked{
      background: #665F55;
     /* opacity: 1; */
     .icon-txt-radio {
@@ -241,7 +244,7 @@
 .body-modal-overflow {
     overflow-y: hidden;/*vertical overflow*/
 }
-.modal-coffee-background {
+.modal-c-t-d-background {
   background: rgba(64, 63, 61, 0.80);
   display: none; 
   position: fixed; /* Stay in place */
@@ -511,7 +514,7 @@ header .header-wrapper {
     }
 
     .wrapper-menu-img-modal{
-        display:none;
+        display: none;
     }
 
     .menu-border-item-modal {

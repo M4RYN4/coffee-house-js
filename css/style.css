@@ -27,8 +27,6 @@ html {
 
 body {
   font-family: 'Inter', sans-serif;
-  /* padding: 20px 0px 40px 0px; */
-  /* margin: 20px 0px 40px 0px; */
   background: var(--background-body);
   /* width: 100%; */
 }
@@ -92,7 +90,7 @@ h3 {
 }
 
 .txt-medium-footer {
-  color: #403F3D;
+  color: var(--text-dark);
   font-size: 16px;
   font-family: Inter;
   font-weight: 600;
@@ -308,7 +306,7 @@ main {
   min-height: 64px;
   transition: all 0.5s;
   cursor: pointer;
-  color: #403F3D;
+  color: var(--text-dark);
 }
 
 .button-primary span {
@@ -339,8 +337,6 @@ main {
   top: 0;
   right: 0;
 }
-
-
 
 .button-primary-tablet {
   display: none;
@@ -425,14 +421,14 @@ main {
   width: 200px;
   height: 64px;
   padding: 9px 20px;
-  border: 1px solid #665F55;
+  border: 1px solid var(--border-dark);
   border-radius: 100px;
   background: none;
   gap: 8px;
   white-space: nowrap;
   transition: all 0.5s;
     &:hover {
-        background-color: #665F55;
+        background-color: var(--border-dark);
         cursor: pointer;
         .button-svg-txt-available, .button-svg-txt-app-store{
             transition: all 0.5s;
@@ -513,7 +509,7 @@ main {
 .button-icon-dark-wrapper {
   width: 60px;
   height: 60px;
-  border: 1px solid #665F55;
+  border: 1px solid var(--border-dark);
   border-radius: 100px;
   /* position: relative; */
   margin-bottom: -39px;
@@ -521,7 +517,7 @@ main {
   background-color: #E1D4C9; 
   color:#403F3D;
       &:hover {
-          background-color: #665F55;
+          background-color: var(--border-dark);
           cursor: pointer;
           .icon-arrow-svg-path {
               stroke: #E1D4C9;
@@ -578,22 +574,41 @@ main {
   gap: 11px;
 }
 
-.control{/*change for proj 3*/
+/* Control = the track (always visible, light brown) */
+.control {
+  position: relative;          /* so .progress can be absolutely positioned */
   min-width: 40px;
   height: 4px;
   border-radius: 100px;
   background-color: #C1B6AD;
   cursor: pointer;
-  transition: all 0.9s ease;
+  /* transition: all 0.9s ease; */
 }
-.active-control {
+/* can be deleted as now not needed */
+/* .active-control {
   min-width: 40px;
   height: 4px;
   border-radius: 100px;
   background-color: var(--border-dark);
   cursor: pointer;
+} */
+/* Progress = the fill that grows over time */
+.progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background-color: var(--border-dark);
+  border-radius: 100px;
+  transition: width 0.1s linear; /* smooth 100ms ticks */
 }
 
+/* When a slide is active, its progress fills 0 → 100% over the slide duration */
+.control.active-control .progress {
+  width: 100%;
+  transition: width 3600ms linear;  /* must match AUTO_SLIDE_DELAY */
+}
 /* 3 about section */
 .about-section {
  
@@ -835,7 +850,7 @@ main {
     width: 200px;
     height: 64px;
     padding: 9px 20px;
-    border: 1px solid #665F55;
+    border: 1px solid var(--border-dark);
     border-radius: 100px;
     background: none;
     gap: 8px;
@@ -869,7 +884,7 @@ main {
   .button-icon-dark-wrapper {
     width: 60px;
     height: 60px;
-    border: 1px solid #665F55;
+    border: 1px solid var(--border-dark);
     border-radius: 100px;
     /* position: relative; */
     margin-bottom: -39px;
@@ -1181,7 +1196,7 @@ header .header-wrapper {
   width: 44px;
   height: 44px;
   border-radius: 100px;
-  border: 1px #665F55 solid;
+  border: 1px var(--border-dark) solid;
   cursor: pointer;
 }
 
@@ -1202,7 +1217,7 @@ header .header-wrapper {
     top: calc(50% + 4px);
   }
 
-/* Change burger icon on click to CROSS */
+/* Change burger icon on click to X */
   .burger-menu.active span:nth-of-type(1) {
     top: calc(50%);
     transform: translate(-50%, -50%) rotate(45deg);/*move rel to w & h & rotate*/
